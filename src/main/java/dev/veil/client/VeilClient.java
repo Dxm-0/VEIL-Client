@@ -20,6 +20,7 @@ public final class VeilClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         VeilConfig.load(modules);
+        VeilFeatures.register(modules);
         KeyMapping.Category category = KeyMapping.Category.register(
             Identifier.fromNamespaceAndPath("veil", "main")
         );
