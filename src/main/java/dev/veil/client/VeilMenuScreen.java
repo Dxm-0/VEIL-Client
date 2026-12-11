@@ -101,8 +101,8 @@ public final class VeilMenuScreen extends Screen {
         if (chosen != null) {
             graphics.drawString(font, chosen.name(), panelX + 12, panelY + 38, 0xFFE5E9EF, false);
             graphics.drawString(font, chosen.description(), panelX + 12, panelY + 62, 0xFF9AA4B2, false);
-            graphics.drawString(font, chosen.available() ? "Client-side setting" : "Not implemented for safety", panelX + 12, panelY + 100, chosen.available() ? 0xFF28D68A : 0xFFFFC857, false);
-            graphics.drawString(font, chosen.available() ? "Click the setting button to cycle it." : "This entry cannot be enabled.", panelX + 12, panelY + 120, 0xFF9AA4B2, false);
+            graphics.drawString(font, chosen.available() ? "Client-side setting" : "Not active in this build", panelX + 12, panelY + 100, chosen.available() ? 0xFF28D68A : 0xFFFFC857, false);
+            graphics.drawString(font, chosen.available() ? "Click the setting button to cycle it." : "This module is listed but not implemented yet.", panelX + 12, panelY + 120, 0xFF9AA4B2, false);
         }
         super.render(graphics, mouseX, mouseY, partialTick);
     }
