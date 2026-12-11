@@ -22,6 +22,10 @@ public final class VeilConfig {
             if (raw instanceof Map<?, ?> values) values.forEach((key, value) -> {
                 if (key instanceof String name && value instanceof Boolean state) modules.setEnabled(name, state);
             });
+            Object rawSettings = root == null ? null : root.get("settings");
+            if (rawSettings instanceof Map<?, ?> values) values.forEach((key, value) -> {
+                if (key instanceof String name && value instanceof Number number) modules.setSetting(name, number.intValue());
+            });
         } catch (IOException | RuntimeException e) {
             System.err.println("[VEIL] Config load failed: " + e.getMessage());
         }
@@ -30,7 +34,12 @@ public final class VeilConfig {
     public static void save(ModuleRegistry modules) {
         try {
             Files.createDirectories(DIR);
-            Files.writeString(FILE, GSON.toJson(Map.of("schema", 1, "profile", "default", "modules", modules.states())));
+            Files.writeString(FILE, GSON.toJson(Map.of(
+                "schema", 2,
+                "profile", "default",
+                "modules", modules.states(),
+                "settings", modules.settingStates()
+            )));
         } catch (IOException e) {
             System.err.println("[VEIL] Config save failed: " + e.getMessage());
         }
