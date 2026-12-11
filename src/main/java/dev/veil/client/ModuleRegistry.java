@@ -32,15 +32,15 @@ public final class ModuleRegistry {
         new ModuleInfo("player-chunks", "Player Chunks", "Donut", "Tracks other players' hidden chunk activity.", false, "Range"),
         new ModuleInfo("spawner-protect", "Spawner Protect", "Donut", "Warn when a spawner block is nearby and loaded.", true, "Alert radius"),
 
-        new ModuleInfo("coordinates", "Coordinates", "Utility", "Show local position and facing.", true, "Display mode"),
-        new ModuleInfo("chunk-borders", "Chunk Borders", "Utility", "Toggle vanilla chunk-border visualization.", true, "Display mode"),
-        new ModuleInfo("waypoints", "Waypoints", "Utility", "Save and navigate to your own markers.", true, "Waypoint style"),
-        new ModuleInfo("cave-mapper", "Cave Mapper", "Utility", "Map areas you have personally explored.", true, "Map radius"),
-        new ModuleInfo("zoom", "Zoom", "Utility", "Client-side zoom control.", true, "Zoom level"),
+        new ModuleInfo("coordinates", "Coordinates", "Utility", "Show local position and facing.", false, "Display mode"),
+        new ModuleInfo("chunk-borders", "Chunk Borders", "Utility", "Toggle vanilla chunk-border visualization.", false, "Display mode"),
+        new ModuleInfo("waypoints", "Waypoints", "Utility", "Save and navigate to your own markers.", false, "Waypoint style"),
+        new ModuleInfo("cave-mapper", "Cave Mapper", "Utility", "Map areas you have personally explored.", false, "Map radius"),
+        new ModuleInfo("zoom", "Zoom", "Utility", "Client-side zoom control.", false, "Zoom level"),
         new ModuleInfo("entity-radar", "Entity Radar", "Utility", "List entities currently visible to the client.", false, "Range"),
-        new ModuleInfo("search-hud", "Search HUD", "Utility", "Organise your saved exploration locations.", true, "Sort mode"),
-        new ModuleInfo("storage-tracker", "Storage Tracker", "Utility", "Manually record storage locations you discover.", true, "Marker style"),
-        new ModuleInfo("hud-editor", "HUD Editor", "Utility", "Configure the VEIL overlay layout.", true, "Scale"),
+        new ModuleInfo("search-hud", "Search HUD", "Utility", "Organise your saved exploration locations.", false, "Sort mode"),
+        new ModuleInfo("storage-tracker", "Storage Tracker", "Utility", "Manually record storage locations you discover.", false, "Marker style"),
+        new ModuleInfo("hud-editor", "HUD Editor", "Utility", "Configure the VEIL overlay layout.", false, "Scale"),
         new ModuleInfo("macros", "Macros", "Utility", "Client-side shortcuts for permitted actions.", false, "Delay")
     );
 
@@ -52,7 +52,7 @@ public final class ModuleRegistry {
             enabled.put(info.id(), false);
             settings.put(info.id(), 0);
         }
-        for (String id : List.of("coordinates", "waypoints", "search-hud")) enabled.put(id, true);
+        
     }
 
     public List<ModuleInfo> inCategory(String category) {
