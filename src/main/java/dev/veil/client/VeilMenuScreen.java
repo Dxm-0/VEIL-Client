@@ -53,7 +53,7 @@ public final class VeilMenuScreen extends Screen {
         int panelY = gridY;
         ModuleRegistry.ModuleInfo chosen = modules.find(selected);
         if (chosen != null) {
-            addRenderableWidget(Button.builder(Component.literal("Setting: " + chosen.settingLabel() + "  " + modules.settingValue(chosen.id())),
+            addRenderableWidget(Button.builder(Component.literal("Setting: " + chosen.settingLabel() + "  " + modules.settingDescription(chosen.id())),
                 b -> { if (chosen.available()) modules.cycleSetting(chosen.id()); VeilConfig.save(modules); rebuildWidgets(); })
                 .bounds(panelX, panelY + 190, 245, 28).build());
         }
