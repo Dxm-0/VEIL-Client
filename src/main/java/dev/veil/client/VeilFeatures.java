@@ -47,7 +47,7 @@ public final class VeilFeatures {
             }
 
             if (modules.isEnabled("light-finder") && tick % 10 == 0
-                    && client.hitResult instanceof BlockHitResult hit
+                    && client.player.pick(4.0 + modules.settingValue("light-finder") * 2.0, 0.0F, false) instanceof BlockHitResult hit
                     && hit.getType() == HitResult.Type.BLOCK) {
                 int light = client.level.getBrightness(LightLayer.BLOCK, hit.getBlockPos());
                 client.player.displayClientMessage(Component.literal("VEIL  •  Block light: " + light + "/15"), true);
