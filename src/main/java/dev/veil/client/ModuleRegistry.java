@@ -72,6 +72,15 @@ public final class ModuleRegistry {
     }
     public void cycleSetting(String id) { settings.put(id, (settingValue(id) + 1) % 5); }
     public int settingValue(String id) { return settings.getOrDefault(id, 0); }
+    public String settingDescription(String id) {
+        int value = settingValue(id);
+        return switch (id) {
+            case "light-finder" -> (4 + value * 2) + " blocks";
+            case "spawner-protect" -> (4 + value * 2) + " blocks";
+            case "anti-trap" -> (1 + value) + " sec cooldown";
+            default -> "Level " + (value + 1);
+        };
+    }
     public void setSetting(String id, int value) { if (find(id) != null) settings.put(id, Math.max(0, Math.min(4, value))); }
     public Set<String> names() { return enabled.keySet(); }
     public Map<String, Boolean> states() { return Map.copyOf(enabled); }
