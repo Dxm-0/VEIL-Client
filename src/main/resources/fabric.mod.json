@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "veil",
+  "version": "${version}",
+  "name": "VEIL Client",
+  "description": "A monochrome client-side exploration and quality-of-life toolkit.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.veil.client.VeilClient"] },
+  "depends": { "fabricloader": ">=0.18.1", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}
